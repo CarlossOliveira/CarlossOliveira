@@ -1,0 +1,50 @@
+name: README
+
+# Corre os testes do app/tooling e confirma que o README.md é o que o content.json gera.
+on:
+    push:
+        branches: [main]
+        # Os commits diários do gráfico não mexem no README nem no content.json.
+        paths-ignore: ["app/services/profile/resources/assets/*/graph/**"]
+
+concurrency:
+    group: readme-${{ github.ref }}
+    cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+    config:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 5
+        permissions:
+            contents: read
+        outputs:
+            enabled: ${{ steps.read.outputs.enabled }}
+            jobs: ${{ steps.read.outputs.jobs }}
+            timeouts: ${{ steps.read.outputs.timeouts }}
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+                  sparse-checkout: app/tooling
+            - run: python3 -c "import yaml" || sudo apt-get install -y python3-yaml
+            - id: read
+              run: python3 app/tooling/scripts/automation_config.py github readme >> "$GITHUB_OUTPUT"
+
+    check:
+        needs: config
+        if: needs.config.outputs.enabled == 'true' && fromJSON(needs.config.outputs.jobs).check
+        runs-on: ubuntu-24.04
+        timeout-minutes: ${{ fromJSON(needs.config.outputs.timeouts).check }}
+        permissions:
+            contents: read
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+            - run: python3 -c "import yaml" || sudo apt-get install -y python3-yaml
+            - name: Tests
+              run: python3 -m unittest discover -s app/tooling/tests -t app/tooling/tests
+            - name: README in sync with content.json
+              run: python3 app/tooling/scripts/render_profile.py --check

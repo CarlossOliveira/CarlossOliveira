@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+
+# Ficheiros locais e de ambiente
+*.gitignore
+*.gitignore.*
+*.env
+.env.*
+*.environment
+.environment.*
+
+# Exceções
+!.gitignore
+!*.example

@@ -1,0 +1,32 @@
+# Interruptores dos git hooks e dos workflows do GitHub. Lido só por app/tooling/scripts/automation_config.py.
+# `enabled: false` salta o workflow inteiro; um job a false salta só esse job.
+hooks:
+    readme:
+        enabled: true
+        # Regenera o README.md e os cards antes do commit, mas só se o commit mexer em `triggers`; adiciona `stage` ao commit.
+        config: { script: app/tooling/scripts/render_profile.py, triggers: "app/services/profile/resources/content.json app/services/profile/resources/logos app/tooling/scripts", stage: "README.md app/services/profile/resources/assets" }
+workflows:
+    graph:
+        enabled: true
+        jobs:
+            # Gera o gráfico 3D de contribuições todos os dias, só com leitura.
+            render: { enabled: true, config: { timeoutMinutes: 10 } }
+            # Faz commit do gráfico; é o único job com escrita no repo.
+            commit: { enabled: true, config: { timeoutMinutes: 5 } }
+    repos:
+        enabled: true
+        jobs:
+            # Conta os repos públicos com commits meus que não têm card e atualiza o "+n"; só com leitura.
+            count: { enabled: true, config: { timeoutMinutes: 10 } }
+            # Faz commit do "+n", do README e do card; escreve no repo com a deploy key.
+            commit: { enabled: true, config: { timeoutMinutes: 5 } }
+    readme:
+        enabled: true
+        jobs:
+            # Testes do app/tooling e o README.md igual ao que o content.json gera.
+            check: { enabled: true, config: { timeoutMinutes: 5 } }
+    security:
+        enabled: true
+        jobs:
+            # zizmor com auditorias online sobre as actions usadas pelos jobs (vulneráveis, commits impostores, refs).
+            dependencies: { enabled: true, config: { timeoutMinutes: 10 } }

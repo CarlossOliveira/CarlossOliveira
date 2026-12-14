@@ -1,0 +1,24 @@
+# Fim de linha
+* text=auto eol=lf
+*.py text eol=lf
+.githooks/** text eol=lf
+
+# Diff por linguagem
+*.py diff=python
+*.md diff=markdown
+
+# Binários
+*.png binary
+*.jpg binary
+
+# Gerados
+app/services/profile/resources/assets/*/graph/*.svg linguist-generated -diff
+
+# Fora do produto
+app/services/profile/resources/assets/**/*.svg linguist-documentation
+
+# Fora do git archive
+.github/ export-ignore
+.githooks/ export-ignore
+app/tooling/ export-ignore
+automation.config.yml export-ignore

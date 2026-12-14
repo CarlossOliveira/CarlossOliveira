@@ -1,0 +1,16 @@
+version: 2
+updates:
+    # Atualiza as actions fixadas por SHA; o comentário com a versão é atualizado com elas.
+    - package-ecosystem: github-actions
+      directory: /
+      schedule:
+          interval: weekly
+      # Espera 7 dias por uma versão nova, para dar tempo a que um release comprometido seja retirado.
+      cooldown:
+          default-days: 7
+      commit-message:
+          prefix: ci
+          include: scope
+      groups:
+          actions:
+              patterns: ["*"]

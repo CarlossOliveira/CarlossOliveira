@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Gera, antes de cada commit, os ficheiros derivados de fontes versionadas (passos em .githooks/steps/).
+# Este ficheiro só guarda a política: o override, os interruptores e a ordem dos passos.
+# Uso: OVERRIDE_PRE_COMMIT=1 git commit ... salta os passos uma vez; hooks.readme, no automation.config.yml,
+# desliga o passo de forma persistente.
+# Instalação: git config core.hooksPath .githooks
+set -euo pipefail
+source "$(dirname "${BASH_SOURCE[0]}")/lib/log.sh"
+
+if [ "${OVERRIDE_PRE_COMMIT:-}" = "1" ]; then
+    echo "[pre-commit] OVERRIDE_PRE_COMMIT=1 — a saltar a geração do README." >&2
+    exit 0
+fi
+
+# Os passos assumem a raiz do repo como diretório atual.
+cd "$(git rev-parse --show-toplevel)"
+
+# Um automation.config.yml inválido aborta o commit (set -e), para não deixar um passo ligado por engano.
+runStep() {
+    local name="$1" enabled
+    enabled="$(python3 app/tooling/scripts/automation_config.py get "hooks.$name.enabled")"
+    if [ "$enabled" = "true" ]; then
+        bash ".githooks/steps/$name.sh"
+    else
+        log "$name desligado em automation.config.yml — a saltar"
+    fi
+}
+
+runStep readme

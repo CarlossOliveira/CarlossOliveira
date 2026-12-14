@@ -1,0 +1,234 @@
+{
+  "links": {
+    "website": "https://www.carlos-oliveira.com/share/github",
+    "cv": "https://www.carlos-oliveira.com/share/github/cv",
+    "linkedin": "https://www.linkedin.com/in/carlos-miguel-oliveira/",
+    "contact": "https://www.carlos-oliveira.com/share/github/contacts",
+    "repositories": "https://github.com/CarlossOliveira?tab=repositories",
+    "email": "mailto:business@carlos-oliveira.com",
+    "overview": "https://github.com/CarlossOliveira?tab=overview"
+  },
+  "skills": [
+    {
+      "title": "PROGRAMMING",
+      "centre": [185.0, 160.0],
+      "items": [
+        {"name": "C", "logo": "c", "link": "https://en.wikipedia.org/wiki/C_(programming_language)"},
+        {"name": "Python", "logo": "python", "link": "https://www.python.org"},
+        {"name": "Go", "logo": "go", "link": "https://go.dev"},
+        {"name": "Java", "logo": "java", "link": "https://dev.java"},
+        {"name": "JavaScript", "logo": "javaScript", "link": "https://developer.mozilla.org/docs/Web/JavaScript"},
+        {"name": "TypeScript", "logo": "typeScript", "link": "https://www.typescriptlang.org"},
+        {"name": "Bash", "logo": "bash", "link": "https://www.gnu.org/software/bash/"}
+      ]
+    },
+    {
+      "title": "WEB",
+      "centre": [485.0, 160.0],
+      "items": [
+        {"name": "React", "logo": "react", "link": "https://react.dev"},
+        {"name": "Django", "logo": "django", "link": "https://www.djangoproject.com"},
+        {"name": "Hono", "logo": "hono", "link": "https://hono.dev"},
+        {"name": "HTML5", "logo": "html5", "link": "https://developer.mozilla.org/docs/Web/HTML"},
+        {"name": "CSS3", "logo": "css3", "link": "https://developer.mozilla.org/docs/Web/CSS"},
+        {"name": "Sass", "logo": "sass", "link": "https://sass-lang.com"},
+        {"name": "Tailwind CSS", "logo": "tailwind", "link": "https://tailwindcss.com"},
+        {"name": "Vite", "logo": "vite", "link": "https://vite.dev"},
+        {"name": "PostgreSQL", "logo": "postgreSQL", "link": "https://www.postgresql.org"}
+      ]
+    },
+    {
+      "title": "SYSTEMS & CLOUD",
+      "centre": [775.0, 165.0],
+      "items": [
+        {"name": "Linux", "logo": "linux", "link": "https://www.kernel.org"},
+        {"name": "eBPF", "logo": "eBPF", "link": "https://ebpf.io"},
+        {"name": "Docker", "logo": "docker", "link": "https://www.docker.com"},
+        {"name": "Proxmox", "logo": "proxmox", "link": "https://www.proxmox.com"},
+        {"name": "nginx", "logo": "nginx", "link": "https://nginx.org"},
+        {"name": "Ansible", "logo": "ansible", "link": "https://www.ansible.com"},
+        {"name": "Git", "logo": "git", "link": "https://git-scm.com"},
+        {"name": "GitHub", "logo": "gitHub", "link": "https://github.com"},
+        {"name": "Cloudflare", "logo": "cloudflare", "link": "https://www.cloudflare.com"},
+        {"name": "AWS", "logo": "aws", "link": "https://aws.amazon.com"},
+        {"name": "Oracle Cloud", "logo": "oracle", "link": "https://www.oracle.com/cloud/"}
+      ]
+    },
+    {
+      "title": "NETWORK & SECURITY",
+      "centre": [335.0, 445.0],
+      "items": [
+        {"name": "Cisco", "logo": "cisco", "link": "https://www.cisco.com"},
+        {"name": "UniFi", "logo": "unifi", "link": "https://ui.com"},
+        {"name": "HAProxy", "logo": "haProxy", "link": "https://www.haproxy.org"},
+        {"name": "Unbound", "logo": "unbound", "link": "https://nlnetlabs.nl/projects/unbound/about/"},
+        {"name": "dnsdist", "logo": "dnsdist", "link": "https://www.dnsdist.org"},
+        {"name": "Wazuh", "logo": "wazuh", "link": "https://wazuh.com"},
+        {"name": "Active Directory", "logo": "entraId", "link": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview"},
+        {"name": "Authentik", "logo": "authentik", "link": "https://goauthentik.io"},
+        {"name": "EJBCA", "logo": "ejbca", "link": "https://www.ejbca.org"},
+        {"name": "MQTT", "logo": "mqtt", "link": "https://mqtt.org"}
+      ]
+    },
+    {
+      "title": "AUTOMATION & AI",
+      "centre": [635.0, 445.0],
+      "items": [
+        {"name": "n8n", "logo": "n8n", "link": "https://n8n.io"},
+        {"name": "Claude", "logo": "claude", "link": "https://www.anthropic.com/claude"},
+        {"name": "OpenAI", "logo": "openai", "link": "https://openai.com"},
+        {"name": "LiteLLM", "logo": "liteLLM", "link": "https://www.litellm.ai"}
+      ]
+    }
+  ],
+  "repos": [
+    {
+      "id": "ebpf",
+      "title": "eBPF Packet Loss Emulator",
+      "description": ["Modular eBPF packet loss emulation framework", "with TC and XDP attachment points."],
+      "stack": ["c", "eBPF", "linux"],
+      "link": "https://github.com/CarlossOliveira/ebpf-packet-loss-emulator"
+    },
+    {
+      "id": "site",
+      "title": "www.carlos-oliveira.com",
+      "description": ["A responsive, accessible portfolio on a", "modular, scalable architecture."],
+      "stack": ["react", "typeScript", "vite", "tailwind", "hono", "cloudflare", "docker", "nginx"],
+      "link": "https://www.carlos-oliveira.com/share/github"
+    },
+    {
+      "id": "googol",
+      "title": "Googol",
+      "description": ["Web search engine with a crawler and an", "inverted index, over gRPC with failover."],
+      "stack": ["python", "javaScript", "html5", "css3"],
+      "link": "https://github.com/CarlossOliveira/Googol"
+    },
+    {
+      "id": "so",
+      "title": "Projeto-SO",
+      "description": ["Operating systems course project in C,", "with a Makefile build and shell scripts."],
+      "stack": ["c", "bash"],
+      "link": "https://github.com/FranciscaCesar-Haupper/Projeto-SO"
+    },
+    {
+      "id": "bd",
+      "title": "ProjetoBD",
+      "description": ["Databases course project in Python and", "PostgreSQL, with Postman collections."],
+      "stack": ["python", "postgreSQL"],
+      "link": "https://github.com/FranciscaCesar-Haupper/ProjetoBD"
+    },
+    {
+      "id": "rc",
+      "title": "ProjetoRC",
+      "description": ["Communication networks course project,", "written in C with a Makefile build."],
+      "stack": ["c"],
+      "link": "https://github.com/FranciscaCesar-Haupper/ProjetoRC"
+    },
+    {
+      "id": "poao",
+      "title": "POAO_Project1",
+      "description": ["Java course project, built with Gradle."],
+      "stack": ["java"],
+      "link": "https://github.com/FranciscaCesar-Haupper/POAO_Project1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "banner",
+      "image": "panels/hero.svg",
+      "alt": "Carlos Oliveira, Informatics Engineering student at the University of Coimbra"
+    },
+    {
+      "type": "buttons",
+      "items": [
+        {
+          "image": "buttons/website.svg",
+          "alt": "Website",
+          "link": "website"
+        },
+        {
+          "image": "buttons/cv.svg",
+          "alt": "CV",
+          "link": "cv"
+        },
+        {
+          "image": "buttons/linkedin.svg",
+          "alt": "LinkedIn",
+          "link": "linkedin"
+        },
+        {
+          "image": "buttons/contact.svg",
+          "alt": "Contact",
+          "link": "contact"
+        }
+      ]
+    },
+    {
+      "type": "banner",
+      "image": "headings/about.svg",
+      "alt": "Interests"
+    },
+    {
+      "type": "banner",
+      "image": "panels/about.svg",
+      "alt": "Networking and security. Infrastructure and virtualization. Homelab and automation."
+    },
+    {
+      "type": "banner",
+      "image": "headings/skills.svg",
+      "alt": "Skills",
+      "link": "cv"
+    },
+    {
+      "type": "skills"
+    },
+    {
+      "type": "banner",
+      "image": "headings/repos.svg",
+      "alt": "Repos I've Touched",
+      "link": "repositories"
+    },
+    {
+      "type": "repos",
+      "more": {"enabled": true, "count": 8, "link": "https://github.com/search?q=author%3ACarlossOliveira&type=commits"}
+    },
+    {
+      "type": "gallery",
+      "width": "90.4%",
+      "perRow": 1,
+      "items": [
+        {
+          "image": "graph/contributions.svg",
+          "alt": "3D view of my GitHub contributions over the last year",
+          "link": "overview"
+        }
+      ]
+    },
+    {
+      "type": "banner",
+      "image": "panels/contact.svg",
+      "alt": "Let's create something?",
+      "link": "contact"
+    },
+    {
+      "type": "buttons",
+      "items": [
+        {
+          "image": "buttons/say-hello.svg",
+          "alt": "Say hello",
+          "link": "contact"
+        },
+        {
+          "image": "buttons/linkedin.svg",
+          "alt": "LinkedIn",
+          "link": "linkedin"
+        },
+        {
+          "image": "buttons/email.svg",
+          "alt": "Email",
+          "link": "email"
+        }
+      ]
+    }
+  ]
+}

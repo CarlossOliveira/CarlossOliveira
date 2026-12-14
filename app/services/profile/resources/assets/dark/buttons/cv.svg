@@ -1,0 +1,39 @@
+<svg width="78.0" height="36" viewBox="0 0 78.0 36" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CV"><style>
+.s{font-family:'Satoshi-Variable','Satoshi',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}
+.m{font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace}
+.rise{opacity:0;animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.fade{opacity:0;animation:fade .9s ease forwards}
+@keyframes fade{to{opacity:1}}
+.draw{stroke-dasharray:2000;stroke-dashoffset:2000;animation:draw 1.8s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.rot{opacity:0;animation:rot 18s linear infinite}
+@keyframes rot{0%{opacity:0}1.5%{opacity:1}15%{opacity:1}16.7%{opacity:0}100%{opacity:0}}
+.rot6{opacity:0;animation:rot6 18s linear infinite}
+@keyframes rot6{0%{opacity:0}2%{opacity:1}15%{opacity:1}16.7%{opacity:0}100%{opacity:0}}
+.nick{opacity:0;transform-box:fill-box;transform-origin:50% 50%;animation:nick 18s linear infinite}
+@keyframes nick{0.00%{opacity:0.000;transform:translateY(-26.0px) scaleY(0.001)}0.42%{opacity:0.442;transform:translateY(-25.5px) scaleY(0.195)}0.83%{opacity:0.619;transform:translateY(-24.0px) scaleY(0.383)}1.25%{opacity:0.745;transform:translateY(-21.6px) scaleY(0.556)}1.67%{opacity:0.841;transform:translateY(-18.4px) scaleY(0.707)}2.08%{opacity:0.912;transform:translateY(-14.4px) scaleY(0.831)}2.50%{opacity:0.961;transform:translateY(-9.9px) scaleY(0.924)}2.91%{opacity:0.990;transform:translateY(-5.1px) scaleY(0.981)}3.33%{opacity:1.000;transform:translateY(0.0px) scaleY(1.000)}13.33%{opacity:1.000;transform:translateY(0.0px) scaleY(1.000)}13.75%{opacity:0.990;transform:translateY(5.1px) scaleY(0.981)}14.16%{opacity:0.961;transform:translateY(9.9px) scaleY(0.924)}14.58%{opacity:0.912;transform:translateY(14.4px) scaleY(0.831)}15.00%{opacity:0.841;transform:translateY(18.4px) scaleY(0.707)}15.42%{opacity:0.745;transform:translateY(21.6px) scaleY(0.556)}15.84%{opacity:0.619;transform:translateY(24.0px) scaleY(0.383)}16.25%{opacity:0.442;transform:translateY(25.5px) scaleY(0.195)}16.67%{opacity:0.000;transform:translateY(26.0px) scaleY(0.001)}100%{opacity:0;transform:translateY(26px) scaleY(.001)}}
+.blink{animation:blink 1s steps(1) infinite}
+.pkt{animation:pkt 5.2s linear infinite;opacity:0}
+.pkt-drop{animation:pktdrop 5.2s linear infinite;opacity:0}
+@keyframes pkt{0%{opacity:1;transform:translateX(0)}100%{opacity:1;transform:translateX(390px)}}
+@keyframes pktdrop{0%{opacity:1;transform:translateX(0)}47%{opacity:1;transform:translateX(184px)}52%{opacity:1;transform:translateX(200px)}58%,100%{opacity:0;transform:translateX(205px)}}
+.led{animation:led 2.1s steps(1) infinite}
+@keyframes led{0%{opacity:1}50%{opacity:.15}}
+.bar{transform-box:fill-box;transform-origin:left center;animation:bar 4.2s ease-in-out infinite}
+@keyframes bar{0%{transform:scaleX(0)}35%,85%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+.vib{transform-box:fill-box;transform-origin:center;animation:vib 2.6s ease-in-out infinite}
+@keyframes vib{0%,100%{transform:scaleY(.12)}50%{transform:scaleY(1)}}
+@keyframes blink{50%{opacity:0}}
+.shim{animation:shim 7s ease-in-out infinite}
+.faint{opacity:.62;animation:faint 8s ease-in-out infinite}
+@keyframes faint{0%,100%{opacity:.54}50%{opacity:.7}}
+@keyframes shim{0%,100%{opacity:.55}50%{opacity:1}}
+.tw{animation:tw 4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.35}50%{opacity:1}}
+.pulse{animation:pulse 2.2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(3)}}
+.hint{animation:hint 2.4s ease-in-out infinite}
+@keyframes hint{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(8px);opacity:1}}
+@media (prefers-reduced-motion:reduce){.rise,.fade,.draw,.rot,.shim,.tw,.pulse,.hint{animation:none}.rise,.fade{opacity:1}.draw{stroke-dashoffset:0}.rot{opacity:0}.rot.r1{opacity:1}.pulse{opacity:0}.rot6{animation:none;opacity:0}.nick{animation:none;opacity:0;transform:none}.nick.r1{opacity:1}.blink,.led,.bar,.vib,.faint{animation:none}.pkt,.pkt-drop{animation:none;opacity:1}}
+</style><g class="fade"><rect x=".75" y=".75" width="76.5" height="34.5" rx="17.25" fill="none" stroke="#ffffff" stroke-width="1.5"/><text class="s" x="20" y="23" font-size="14" font-weight="700" fill="#ffffff" >CV</text><text class="s" x="46.5" y="23" font-size="14" font-weight="700" fill="#ffffff" >↗</text></g></svg>
