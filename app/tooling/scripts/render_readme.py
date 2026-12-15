@@ -128,11 +128,32 @@ RENDERERS = {
 }
 
 
+def attach_heading(heading: str, section: str) -> str:
+    """Põe o título no parágrafo do conteúdo; o espaço entre os dois fica só no SVG do título.
+
+    Em parágrafos separados, o GitHub junta uma margem fixa de 16 px que estraga a proporção em ecrãs estreitos.
+    """
+    opening = '<p align="center">'
+    if section.startswith(opening):
+        return f"{opening}{heading}<br>{section[len(opening):]}"
+    return f"{heading}<br>\n{section}"
+
+
 def render_readme(content: Content, graph: Graph, assets_path: Path) -> str:
     page = Page(content, assets_path)
     parts: list[str] = []
+    heading: str | None = None
     for block in content.blocks:
-        parts.append(RENDERERS[block["type"]](page, block, graph))
+        html = RENDERERS[block["type"]](page, block, graph)
+        if block["type"] == "banner" and block["image"].startswith("headings/"):
+            heading = html
+            continue
+        if heading is not None:
+            html = attach_heading(heading, html)
+            heading = None
+        parts.append(html)
+    if heading is not None:
+        raise ValueError("blocks: o último título não tem conteúdo a seguir")
     page.check_all_used()
     parts.append(NOTICE)
     return "\n\n".join(parts) + "\n"
