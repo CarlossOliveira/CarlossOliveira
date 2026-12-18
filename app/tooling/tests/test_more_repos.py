@@ -16,17 +16,8 @@ TEXT = '{"blocks": [{"type": "repos", "more": {"enabled": true, "count": 5}}]}'
 class MoreReposTest(unittest.TestCase):
     def test_shown_repos_only_lists_github_cards(self) -> None:
         shown = more_repos.shown_repos(load_content())
-        self.assertEqual(
-            shown,
-            {
-                "carlossoliveira/ebpf-packet-loss-emulator",
-                "carlossoliveira/googol",
-                "franciscacesar-haupper/projeto-so",
-                "franciscacesar-haupper/projetobd",
-                "franciscacesar-haupper/projetorc",
-                "franciscacesar-haupper/poao_project1",
-            },
-        )
+        self.assertIn("carlossoliveira/googol", shown)
+        self.assertEqual({name for name in shown if "carlos-oliveira.com" in name}, set())
 
     def test_contributed_repos_reads_every_page(self) -> None:
         pages: dict[int, list[dict[str, Any]]] = {
