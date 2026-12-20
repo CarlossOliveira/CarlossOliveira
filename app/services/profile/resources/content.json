@@ -190,7 +190,7 @@
     },
     {
       "type": "repos",
-      "more": {"enabled": true, "count": 8, "link": "https://github.com/search?q=author%3ACarlossOliveira&type=commits"}
+      "more": {"enabled": true, "count": 4, "link": "https://github.com/search?q=author%3ACarlossOliveira&type=commits"}
     },
     {
       "type": "gallery",
