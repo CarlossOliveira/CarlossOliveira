@@ -44,6 +44,11 @@ jobs:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
                   persist-credentials: false
+            # render_skills.py mede os logótipos com rsvg-convert e magick.
+            - name: Install SVG tools
+              run: |
+                  command -v rsvg-convert >/dev/null || { sudo apt-get update && sudo apt-get install -y librsvg2-bin; }
+                  command -v magick >/dev/null || { sudo apt-get install -y imagemagick && sudo ln -s "$(command -v convert)" /usr/local/bin/magick; } # ponytail: o ImageMagick 6 do apt não tem `magick`; `convert` aceita os mesmos argumentos aqui
             - name: Count repos and regenerate the profile
               env:
                   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
