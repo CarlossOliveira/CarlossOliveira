@@ -17,7 +17,7 @@ class MoreReposTest(unittest.TestCase):
     def test_shown_repos_only_lists_github_cards(self) -> None:
         shown = more_repos.shown_repos(load_content())
         self.assertIn("carlossoliveira/googol", shown)
-        self.assertEqual({name for name in shown if "carlos-oliveira.com" in name}, set())
+        self.assertEqual({name for name in shown if "." in name.split("/")[0]}, set())
 
     def test_contributed_repos_reads_every_page(self) -> None:
         pages: dict[int, list[dict[str, Any]]] = {
